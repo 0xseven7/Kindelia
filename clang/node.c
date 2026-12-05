@@ -927,7 +927,7 @@ static void node_tick(Node* n) {
 // A miner: tries nonces on the job of the turn, from its own start, and
 // reads the job again every few thousand. One that meets the difficulty is
 // left in the job, and the loop is woken.
-static void* job_mine(void* arg) {
+static void* job_mine_cpu(void* arg) {
   Job* job  = arg;
   u64  nonc = (u64)(uintptr_t)pthread_self() << 32;
   for (;;) {
@@ -956,6 +956,34 @@ static void* job_mine(void* arg) {
       break;
     }
   }
+}
+
+static void* job_mine_gpu(void* arg) {
+ Job* job=arg; const char* path=getenv("KINDELIA_GPU_WORKER");
+ if(!path){fprintf(stderr,"KINDELIA_GPU_WORKER is required\n");return NULL;}
+ for(const char* c=path;*c;c++)if(!((*c>='a'&&*c<='z')||(*c>='A'&&*c<='Z')||(*c>='0'&&*c<='9')||strchr("/._-",*c))){fprintf(stderr,"worker path has unsupported characters\n");return NULL;}
+ u64 nonce=0;
+ for(;;){
+  pthread_mutex_lock(&job->lock);Hash core=job->core;Diff diff=job->diff;u64 turn=job->turn;u32 open=turn&&!job->done;pthread_mutex_unlock(&job->lock);
+  if(!open){usleep(10000);continue;}
+  char cmd[2048],text[128],coretext[65];hex_show(core.byte,32,coretext);
+  snprintf(cmd,sizeof cmd,"%s --scan %s %llu %lld %llu 1048576 0",path,coretext,diff.mant,(long long)diff.expo,nonce);
+  FILE* f=popen(cmd,"r");if(!f){perror("GPU worker");return NULL;}
+  int got=fgets(text,sizeof text,f)!=NULL;int status=pclose(f);nonce+=1048576;
+  if(status||!got){fprintf(stderr,"GPU worker failed; stopping mining thread\n");return NULL;}
+  text[strcspn(text,"\r\n")]=0;
+  if(!strcmp(text,"none"))continue;
+  char* end;u64 answer=strtoull(text,&end,10);
+  if(end==text||*end||answer<nonce-1048576||answer>=nonce||!diff_meets(diff,core_hash(core,answer))){fprintf(stderr,"GPU result rejected by official CPU verifier\n");return NULL;}
+  int failed=0;pthread_mutex_lock(&job->lock);
+  if(job->turn==turn&&!job->done){job->done=1;job->done_nonc=answer;job->done_turn=turn;failed=write(job->wake[1],"",1)<0;}
+  pthread_mutex_unlock(&job->lock);if(failed)return NULL;
+ }
+}
+
+// No worker configured: retain the upstream CPU backend.
+static void* job_mine(void* arg) {
+  return getenv("KINDELIA_GPU_WORKER") ? job_mine_gpu(arg) : job_mine_cpu(arg);
 }
 
 // A miner found a nonce: if it is for the block being built, the block is

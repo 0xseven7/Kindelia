@@ -1,0 +1,25 @@
+{
+  "verified_date": "2026-12-05",
+  "upstream_commit": "32248ddcaccfae9bf53951846a4633050ea6b550",
+  "gpu": "RTX 3070 Ti 8GB / sm86",
+  "vectors_verified": 4112,
+  "short_batch_stats": "device=NVIDIA GeForce RTX 3070 Ti hashes=4194304 seconds=0.052775 MHps=79.476",
+  "gpu_blocks": 3,
+  "cpu_blocks": 3,
+  "stock_replay_verified": true,
+  "profile_tests": 8,
+  "stale_job_and_worker_failure_test": "passed",
+  "foreground_start_stop": "passed",
+  "running_after_tests": false,
+  "public_launch_ready": false,
+  "remaining": [
+    "official launch parameters and compatible client",
+    "official bootstrap peers",
+    "public peer synchronization and effective hashrate validation"
+  ],
+  "source_sha256": {
+    "clang/node.c": "41d503d5957f70c55666b358e1e8070a784a8366b822c8b27c5684b97c099ae6",
+    "clang/kindelia.c": "260bffbfc5d236c9002bc4a0b3a2f93777d6d1e546d46afc82e17fe64d02f1db",
+    "mining/miner.cu": "9bc62717fd498aaa10437ca22b10c5e3c4a9ed6ea71e8c62d22bbaacb0f973af"
+  }
+}

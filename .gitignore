@@ -1,0 +1,9 @@
+build/
+runtime/
+*.key
+*.key.*
+*.obj
+*.lib
+*.exp
+__pycache__/
+.chain/

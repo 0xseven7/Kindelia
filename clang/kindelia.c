@@ -175,7 +175,7 @@ static void node_network(void) {
     fclose(f);
   } else {
     snprintf(text, sizeof text, "%llu:%u", time_now(), TEST_LEVEL);
-    snprintf(text, sizeof text, "%s", net ? net : text);
+    if (net) snprintf(text, sizeof text, "%s", net);
     f = fopen(path, "w");
     if (!f) {
       die("cannot write %s", path);
@@ -228,6 +228,7 @@ static int node_run(Args* a) {
   if (pipe(n.job.wake)) {
     die("no pipe");
   }
+  if (mine && getenv("KINDELIA_GPU_WORKER") && opt_numb("--threads") != 1) die("GPU backend requires --threads 1");
   if (mine) {
     if (!hash_read(mine, &n.mine)) {
       die("--mine takes an address: 64 hex digits");

@@ -1,0 +1,3 @@
+Fork of kindelia/Kindelia at upstream32248dd. GPU integrated into clang as optional backend; CPU default preserved. mining.ps1 prepare/run are entrypoints; runtime secrets and build ignored. Public launch params not invented. Read mining/README.md and READINESS.md. No unattended mining unless requested.
+Final one-click prepare passed. 4112 vectors, CPU/GPU three blocks each + stock replay,8 profile checks,stale/failure test and foreground SIGINT lifecycle passed. Runtime local initialized but all test mining stopped. Remaining public launch params/peers/sync not verified.
+Publishing: user authorized 1Password signing; commit and push are being finalized. Fork https://github.com/0xseven7/Kindelia .

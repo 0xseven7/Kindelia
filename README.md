@@ -33,3 +33,7 @@ Propose changes via PR. Chat about it in our [Discord](https://discord.bend-lang
 The current implementation is an early, AI-written testnet.
 
 So, just ask your AI how to use it :)
+
+## CUDA mining fork
+
+Optional NVIDIA CUDA backend and Windows/WSL preparation tools: [mining/README.md](mining/README.md). CPU mining remains the default. No production network parameters are bundled.

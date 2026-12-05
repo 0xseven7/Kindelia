@@ -1,0 +1,1 @@
+2026-12-05: User explicitly requested fork and integrate GPU miner to prepare mining. Fork0xseven7/Kindelia, origin HTTPS, upstream official. Optional GPU backend preserves CPU. Mainnet readiness blocked on official launch profile and public peer verification, never treat local blocks as mainnet.
